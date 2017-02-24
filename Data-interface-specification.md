@@ -114,7 +114,7 @@ Adapter.getContacts(offset=0, limit=50).then((result) => {
 The adapter will return a promise with the contact based on the `id`. Very similar to user object except some fields that are only relevant for contacts.
 ```
 Adapter.getContact(id).then((result) => {
-  // Should return object containing the first 50 contacts of the current user
+  // Should return object containing the contact with the specified id
   result == { status: 'success', contact: {{
     id: 30,
     firstname: 'Martha', 
