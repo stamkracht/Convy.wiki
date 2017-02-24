@@ -18,7 +18,7 @@ Adapter.login(username, password).then((result) => {
 ### isAuthenticated
 Returns the current authentication state (managed in adapter) 
 ```
-// Should return true when 
+// Should return true when user is authenticated
 Adapter.isAuthenticated()
 ```
 
