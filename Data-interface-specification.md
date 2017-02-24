@@ -44,6 +44,7 @@ Adapter.logout().then(() => {
 })
 ```
 
+
 ## User
 Convy requires a certain user that should be supplied by the adapter.
 
@@ -73,4 +74,78 @@ Adapter.getMe().then((result) => {
   // Should return error
   result == { status: 'error', message: 'Server explosion' }
 })
+```
+
+
+## Contacts
+Contacts should be available throught the adapter
+
+### getContacts
+The adapter will return a promise with the contacts of the current user or an error.
+```
+Adapter.getContacts(offset=0, limit=50).then((result) => {
+  // Should return object containing the first 50 contacts of the current user
+  result == { status: 'success', contacts: [{
+    id: 30,
+    firstname: 'Martha', 
+    lastname: 'Diaz',
+    headline: 'Lead Developer @ Stamkracht',
+    profileImage: 'https://profilepicture.jpg',
+    lastSeen: 'ISO8601 DATETIME',
+    status: 'online',
+  }, {
+    id: 31,
+    firstname: 'Joshua', 
+    lastname: 'Torres',
+    headline: 'Frontend Developer @ Stamkracht',
+    profileImage: 'https://profilepicture2.jpg',
+    lastSeen: 'ISO8601 DATETIME',
+    status: 'offline',
+  }]}
+  
+}).catch((error) => {
+  // Should return error
+  result == { status: 'error', message: 'Server explosion' }
+})
+```
+
+
+### getContact
+The adapter will return a promise with the contact based on the `id`. Very similar to user object except some fields that are only relevant for contacts.
+```
+Adapter.getContact(id).then((result) => {
+  // Should return object containing the first 50 contacts of the current user
+  result == { status: 'success', contact: {{
+    id: 30,
+    firstname: 'Martha', 
+    lastname: 'Diaz',
+    headline: 'Lead Developer @ Stamkracht',
+    profileImage: 'https://profilepicture.jpg',
+    email: 'example@example.org',
+    phone: '0987654321',
+    twitterHandle: 'everybodylovesmartha',
+    location: {
+      address: 'Oostenburgervoorstraat 72',
+      zipcode: '1018 MR',
+      city: 'Amsterdam',
+      country: 'Nederland',
+    },
+    lastSeen: 'ISO8601 DATETIME',
+    status: 'online',
+  }}
+  
+}).catch((error) => {
+  // Should return error
+  result == { status: 'error', message: 'Contact not available' }
+})
+```
+
+### subscribeToStatusChange
+This function accepts a callback that should be triggered by the adapter when a particular contact status changes.
+```
+const statusChangeSubscription = Adapter.subscribeToStatusChange((id, status) => {
+  // Convy will update the status of the contact here
+})
+// We also want to be able to cancel the subscription like:
+statusChangeSubscription.cancel()
 ```
