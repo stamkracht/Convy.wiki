@@ -9,10 +9,10 @@ The adapter will return a promise with either the token or an error
 ```
 Adapter.register(username, password).then((result) => {
   // Should return token based on username and password
-  assert(result == { status: 'success', token: 'AUTH_TOKEN' })
+  result == { status: 'success', token: 'AUTH_TOKEN' }
 }).catch((error) => {
   // Should return error when register failed
-  assert(result == { status: 'error', message: 'Password not strong enough' })
+  result == { status: 'error', message: 'Password not strong enough' }
 })
 ```
 
@@ -21,10 +21,10 @@ The adapter will return a promise with either the token or an error
 ```
 Adapter.login(username, password).then((result) => {
   // Should return token based on username and password
-  assert(result == { status: 'success', token: 'AUTH_TOKEN' })
+  result == { status: 'success', token: 'AUTH_TOKEN' }
 }).catch((error) => {
   // Should return error when login failed
-  assert(result == { status: 'error', message: 'User pass combination not good' })
+  result == { status: 'error', message: 'User pass combination not good' }
 })
 ```
 
@@ -52,7 +52,7 @@ The adapter will return a promise with the current user that is authenticated or
 ```
 Adapter.getMe().then((result) => {
   // Should return object containing the current user like the one below
-  assert(result == { status: 'success', user: {
+  result == { status: 'success', user: {
     id: 30,
     firstname: 'Martha', 
     lastname: 'Diaz',
@@ -67,10 +67,10 @@ Adapter.getMe().then((result) => {
       city: 'Amsterdam',
       country: 'Nederland',
     }
-  }})
+  }}
   
 }).catch((error) => {
   // Should return error
-  assert(result == { status: 'error', message: 'Server explosion' })
+  result == { status: 'error', message: 'Server explosion' }
 })
 ```
